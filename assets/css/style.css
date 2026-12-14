@@ -595,6 +595,7 @@ section {
   height: 50px;
   display: block;
   background: none;
+  line-height: inherit; /* Bootstrap 4.5+ sets .progress line-height: 0, which clips the skill labels */
 }
 
 .skills .category {
