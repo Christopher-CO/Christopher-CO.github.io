@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Safe Control Project Details</title>
+  <meta content="Provably safe shared control for the mobile base of a teleoperated inspection robot (Franka arm on a Clearpath Husky A300), using the Safe Set Algorithm, OctoMap, ROS 2, and Isaac Sim." name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
+  <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body style="background: #272829;">
+
+  <main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+      <h2 style="color: #fff;">Safe Control</h2>
+        <div class="d-flex justify-content-between align-items-center">
+          <h4>for a <span class="accent-underline">Teleoperated</span> Mobile Robot</h4>
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li>Safe Control</li>
+          </ol>
+        </div>
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details">
+      <div class="container">
+
+        <div class="portfolio-details-container">
+
+          <div class="owl-carousel portfolio-details-carousel">
+            <!-- Safe control in action: the robot avoids obstacles while the occupancy map updates -->
+            <video
+            width="1920" height="1080"
+            loop autoplay muted playsinline
+            poster="assets/img/portfolio/safe-control/safe-control-demo-poster.jpg">
+                  <source src="assets/img/portfolio/safe-control/safe-control-demo-loop.mp4" type="video/mp4">
+                  <img src="assets/img/portfolio/safe-control/safe-control-demo-poster.jpg" alt="Simulated warehouse with a mobile robot beside an RViz occupancy map">
+                  Your browser does not support the video type.
+            </video>
+
+            <!-- The Franka arm on a Clearpath Husky A300 in the Isaac Sim warehouse -->
+            <img src="assets/img/portfolio/safe-control/husky-franka-warehouse.jpg" class="img-fluid" style="aspect-ratio: 16 / 9; object-fit: contain;" alt="Yellow four-wheeled robot base carrying a white robot arm, between warehouse shelves">
+          </div>
+
+          <!-- Project Tools and Skills -->
+          <div style="color: #272829;" class="portfolio-info">
+            <h3>Skills Used:</h3>
+            <ul>
+              <li>Safe control (Safe Set Algorithm, quadratic programming)</li>
+              <li>ROS 2</li>
+              <li>Isaac Sim</li>
+              <li>3D occupancy mapping (OctoMap)</li>
+              <li>Depth sensing (Intel RealSense D435i)</li>
+              <li>Python</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="portfolio-description">
+          <p><em>Course project (16-883), with Changliu Liu | Carnegie Mellon University</em></p>
+
+          <h2>Introduction</h2>
+          <p>
+            A teleoperated mobile robot can inspect a factory floor when no expert can be there, but its operator drives
+            nearly blind. One front camera offers a narrow view, no depth, and none of the sounds a person uses to judge
+            distance, so collisions with machines are likely. Shared control can help: the robot adjusts the operator's
+            commands just enough to stay safe. This project added provably safe shared control to the mobile base of a
+            remote inspection robot, a Franka 7-DoF arm on a Clearpath Husky A300.
+          </p>
+
+          <h2>Methods</h2>
+          <p>
+            I used the Safe Set Algorithm in the Safe Protective and Assistive Robot Kit (SPARK). At each step, it solves a
+            quadratic program that finds the safe command closest to the operator's joystick command, and it only
+            intervenes when the robot nears an obstacle.
+          </p>
+          <figure style="text-align: center;">
+            <img src="assets/img/portfolio/safe-control/diagram-spark-architecture.jpg" alt="Block diagram of task, policy, safety, and agent modules with external data inputs" style="width: 70%;">
+            <figcaption><em>How SPARK connects user guidance, sensing, and safe control</em></figcaption>
+          </figure>
+          <ol>
+            <li><strong>Dynamics:</strong> I modeled the base as a first-order differential-drive system, since the Husky
+              accepts only velocity commands.</li>
+            <li><strong>Obstacle sensing:</strong> in Isaac Sim, a simulated lidar matched to the RealSense D435i's field of
+              view and 3 m range produced point clouds. OctoMap fused them into a persistent 3D occupancy map, and the 20
+              nearest occupied voxels became the algorithm's constraints.</li>
+            <li><strong>Collision volumes:</strong> four volumes at the base's corners and one around the stowed arm
+              represented the robot's footprint.</li>
+            <li><strong>Integration:</strong> joystick commands and odometry reached SPARK over ROS 2.</li>
+            <li><strong>Tuning:</strong> a PID controller drove the robot along a near-collision path past a pallet bin
+              while I varied the safety margin, map resolution, and optimization weights.</li>
+          </ol>
+          <figure style="text-align: center;">
+            <img src="assets/img/portfolio/safe-control/occupancy-map-nearest-voxels.png" alt="3D map with blue occupied cubes and yellow spheres near the robot" style="width: 70%;">
+            <figcaption><em>Occupancy map: occupied voxels in blue, nearest voxels in yellow</em></figcaption>
+          </figure>
+          <p>I ran the project myself, advised by Professor Liu.</p>
+
+          <h2>Results</h2>
+          <figure style="float: right; width: 50%; margin: 0 0 10px 20px; text-align: center;">
+            <img src="assets/img/portfolio/safe-control/chart-obstacle-distance.jpg" alt="Line chart of minimum, mean, and cumulative mean distance to obstacles over timesteps" style="width: 100%;">
+            <figcaption><em>Distance to obstacles over time (best trial, minimum 0.40 m)</em></figcaption>
+          </figure>
+          <p>
+            The best-balanced settings (trial 4) gave smooth avoidance trajectories and kept the robot at least 0.40 m from
+            the obstacle, against a 0.5 m target margin. Two design changes made the difference. First, my initial map binned
+            raw points into voxels; sensor noise made the map flicker and the commands chatter, so I switched to OctoMap's
+            probabilistic updates. Second, a single collision volume centered on the base let the robot only slow down and
+            reverse, because turning did not change its distance. Four corner volumes let it steer around obstacles instead.
+            The obstacle-sensing pipeline then ran on the physical Husky with the D435i.
+          </p>
+          <br clear="right">
+
+          <h2>Discussion</h2>
+          <p>
+            Safe control on a real robot depends as much on perception and tuning as on the theory. The robot still came
+            within the margin, because a differential drive cannot move sideways and the algorithm reacts only once the robot
+            is already close. A predictive model that acts earlier, mecanum wheels for sideways motion, and mapping that
+            tracks moving obstacles are the next steps.
+          </p>
+        </div>
+
+      </div>
+    </section><!-- End Portfolio Details Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span><a href="https://christopher-co.github.io/">Christopher Obiozor</a></span></strong>
+      </div>
+    </div>
+  </footer><!-- End  Footer -->
+
+  <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+  <script src="assets/vendor/counterup/counterup.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/venobox/venobox.min.js"></script>
+  <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

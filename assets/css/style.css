@@ -1033,7 +1033,7 @@ float: right;
   color: #149ddd;
 }
 
-.contact .info .email p {
+.contact .info .email p, .contact .info .linkedin p, .contact .info .github p {
   padding-top: 5px;
 }
 
@@ -1061,7 +1061,8 @@ float: right;
   color: #fff;
 }
 
-.contact .info .email:hover i, .contact .info .address:hover i, .contact .info .phone:hover i {
+.contact .info .email:hover i, .contact .info .address:hover i, .contact .info .phone:hover i,
+.contact .info .linkedin:hover i, .contact .info .github:hover i {
   background: #149ddd;
   color: #fff;
 }

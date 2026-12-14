@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Whack-a-Bop-It Project Details</title>
+  <meta content="Whack-a-Bop-It: a mechatronic reaction game built on an STM32 with bare-metal C firmware, for Carnegie Mellon University's Advanced Mechatronic Design course." name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
+  <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body style="background: #272829;">
+
+  <main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+      <h2 style="color: #fff;">Whack-a-Bop-It</h2>
+        <div class="d-flex justify-content-between align-items-center">
+          <h4>A <span class="accent-underline">Mechatronic</span> Reaction Game</h4>
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li>Whack-a-Bop-It</li>
+          </ol>
+        </div>
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details">
+      <div class="container">
+
+        <div class="portfolio-details-container">
+
+          <div class="owl-carousel portfolio-details-carousel">
+            <!-- The finished Whack-a-Bop-It -->
+            <img src="assets/img/portfolio/whack-a-bop-it/prototype-photo.jpg" class="img-fluid" style="aspect-ratio: 16 / 9; object-fit: contain;" alt="Round wooden game top with a blue arcade button, red button, joystick, and slider, labeled with hand-written action names">
+
+            <!-- CAD model with the top platform made transparent -->
+            <img src="assets/img/portfolio/whack-a-bop-it/cad-render-transparent-top.png" class="img-fluid" style="aspect-ratio: 16 / 9; object-fit: contain;" alt="CAD render with a see-through top platform, revealing the motor, gearbox, and electronics">
+          </div>
+
+          <!-- Project Tools and Skills -->
+          <div style="color: #272829;" class="portfolio-info">
+            <h3>Skills Used:</h3>
+            <ul>
+              <li>Mechanical design and CAD</li>
+              <li>3D printing and fabrication</li>
+              <li>Mechanism design (bevel gearbox, bearings, linear rail)</li>
+              <li>Sensor integration</li>
+              <li>PID motor control</li>
+              <li>Embedded C on an STM32 microcontroller</li>
+              <li>Firmware architecture</li>
+              <li>USART serial communication</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="portfolio-description">
+          <p><em>Advanced Mechatronic Design course project | Carnegie Mellon University | Fall 2026</em></p>
+
+          <h2>Introduction</h2>
+          <p>
+            Play is one of the simplest ways people exercise creativity, quick thinking, and coordination, and the best games
+            make that effort feel effortless by being both challenging and intuitive. Whack-a-mole tests reaction time and
+            rapid decisions with an action that needs no explanation: hit the target. Bop It trains fine motor skills by
+            mapping each spoken prompt to one handle or knob. Our team set out to fuse the two into one game that draws
+            players in with color and sound, engages sight, hearing, and touch at once, and rewards quick, accurate responses.
+          </p>
+
+          <h2>Design</h2>
+          <figure style="float: right; width: 40%; margin: 0 0 10px 20px; text-align: center;">
+            <img src="assets/img/portfolio/whack-a-bop-it/cad-render.png" alt="Rendered round device with two dark platforms on pillars, a large white button, a joystick, and a red knob" style="width: 100%;">
+            <figcaption><em>CAD model of the three-platform design</em></figcaption>
+          </figure>
+          <p>
+            Whack-a-Bop-It is a round, 400 mm-radius device about 135 mm tall, built on three platforms. A lazy Susan lets
+            the upper two platforms rotate over the base, and six pillars hold the top platform, which carries every input.
+            A speaker calls out one of four randomly chosen actions:
+          </p>
+          <ol>
+            <li><strong>Whack it:</strong> press an arcade button.</li>
+            <li><strong>Bop it:</strong> push a joystick.</li>
+            <li><strong>Slide it:</strong> move a slider along a linear rail, tracked by an ultrasonic distance sensor.</li>
+            <li><strong>Spin it:</strong> rotate the top platform, tracked by a motor encoder.</li>
+          </ol>
+          <p>
+            Two actuators close the loop. A servo sweeps a 180° arc to show the 30-second timer. A DC motor with an encoder
+            and bevel gearbox works as a servo: after a spin, PID control drives the platform back to its home position, and
+            a hard stop limits rotation to 180°. Multicolored LEDs attract players and confirm each action.
+          </p>
+          <p>
+            <strong>My role:</strong> I led the mechanical design and fabrication: the three-platform structure, the rotating
+            joint with its motor, bevel gearbox, and hard stop, and the mounts for every input, modeled in CAD and built with
+            3D-printed parts. I also helped design the firmware architecture and contributed to the USART serial
+            communication drivers; my teammates led the rest of the electronics and firmware.
+          </p>
+          <p>
+            We wrote the firmware in bare-metal C, with our own drivers for the STM32F446's GPIO, timers, ADC, DMA,
+            interrupts, and UART. Event checkers post events to a queue, and a service layer routes them to the game's
+            state machine.
+          </p>
+          <br clear="right">
+
+          <div class="row">
+            <div class="column">
+              <figure style="text-align: center; margin: 0 10px;">
+                <img src="assets/img/portfolio/whack-a-bop-it/state-machine-diagram.png" alt="Flow diagram of welcoming, countdown, randomizer, action, end, and error states" style="width: 100%;">
+                <figcaption><em>Game state machine</em></figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <figure style="text-align: center; margin: 0 10px;">
+                <img src="assets/img/portfolio/whack-a-bop-it/schematic-full.png" alt="Schematic of the microcontroller wired to the servo, motor driver, speaker, LEDs, and inputs" style="width: 100%;">
+                <figcaption><em>Full circuit schematic</em></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h2>Evaluation</h2>
+          <p>
+            The finished device delivered all four interactions, the visible timer, spoken prompts, and light feedback, all
+            running on custom drivers rather than a vendor library. Using one encoder both to detect spins and to return the
+            platform home kept the hardware simple. The build also exposed what slowed us down: an early design with more
+            features than we could finish, messy breadboards that made debugging harder, and time lost before we learned to
+            work directly from the reference manual and datasheets.
+          </p>
+
+          <h2>Conclusion</h2>
+          <p>
+            Whack-a-Bop-It showed how layered firmware (drivers, event queue, state machine) can coordinate several sensors
+            and actuators in real time. On the next build, we would simplify the design earlier, prototype and iterate
+            sooner, and move from breadboards to etched circuit boards.
+          </p>
+        </div>
+
+      </div>
+    </section><!-- End Portfolio Details Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span><a href="https://christopher-co.github.io/">Christopher Obiozor</a></span></strong>
+      </div>
+    </div>
+  </footer><!-- End  Footer -->
+
+  <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+  <script src="assets/vendor/counterup/counterup.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/venobox/venobox.min.js"></script>
+  <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

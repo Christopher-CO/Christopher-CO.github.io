@@ -1,46 +1,25 @@
-// JavaScript source code
-/*
-var $video = $(".video-hover-control");
-
-$video.on('mouseenter focus', function(){
-	$video.get(0).play();
-});
-
-$video.on('mouseout blur', function(){
-	$video.get(0).pause();
-});
-
-
-var figure = $(".video-hover-control").hover(hovervid, hidevid);
-
-function hovervid(e){
-	$('video', this).get(0).play();
-}
-function hidevid(e){
-	$('video', this).get(0).pause();
-}
-
-hoverVids[i].addEventListener('mouseenter', function(){hoverVids[i].play()}, false);
-hoverVids[i].addEventListener('mouseout', function(){hoverVids[i].pause()}, false);
-*/
-
+// Works page cards: play a card's video thumbnail on hover/touch, pause it on leave,
+// and make the whole card a link to its project page.
 window.onload=function(){
 
-	const hoverVids = document.getElementsByClassName('portfolio-wrap');
+	const cards = document.getElementsByClassName('portfolio-wrap');
 
-	for(let i = 0; i < hoverVids.length; i++){
-	
-		if($('video', hoverVids[i].video) == null){
+	for(let i = 0; i < cards.length; i++){
+
+		const link = cards[i].getElementsByTagName('a')[0];
+		if(link){
+			cards[i].addEventListener('click', function(){window.location = link.getAttribute("href");}, false);
+		}
+
+		// Cards with an image or a temporary tile instead of a video only get the click handler.
+		const video = cards[i].getElementsByTagName('video')[0];
+		if(!video){
 			continue;
 		}
 
-		hoverVids[i].addEventListener('mouseover', function(){this.getElementsByTagName('video')[0].play();}, false);
-		hoverVids[i].addEventListener('mouseout', function(){this.getElementsByTagName('video')[0].pause();}, false);
-
-		hoverVids[i].addEventListener('touchstart', function(){$('video', this.video).get(i).play();}, false);
-		hoverVids[i].addEventListener('touchend', function(){$('video', this.video).get(i).pause();}, false);
-
-		// Trying to make the video clickable and take you to the associated link
-		hoverVids[i].addEventListener('click', function(){window.location = this.getElementsByTagName('a')[0].getAttribute("href");}, false);
+		cards[i].addEventListener('mouseover', function(){video.play();}, false);
+		cards[i].addEventListener('mouseout', function(){video.pause();}, false);
+		cards[i].addEventListener('touchstart', function(){video.play();}, false);
+		cards[i].addEventListener('touchend', function(){video.pause();}, false);
 	}
 }
